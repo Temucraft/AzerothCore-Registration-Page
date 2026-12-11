@@ -30,6 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       return;
     }
 
+    if (!preg_match('/^[A-Za-z0-9]+$/', $username)) {
+      echo "<div class='alert alert-danger' role='alert'>The username can only have letters and digits.</div>";
+      return;
+    }
+
     // Get the salt and verifier
     list($salt, $verifier) = SRP6::getRegistrationData(strtoupper($username), $password);
 
@@ -37,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = strtoupper($username);
     $email = strtoupper($email);
 
-    if (Auth::checkUsername($username)) {
+    if (Auth::checkUsername($username) || Auth::checkPendingUsername($username)) {
       echo "<div class='alert alert-danger' role='alert'> The entered username already exists. </div>";
       return;
     }
@@ -52,8 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       return;
     }
 
-    if (Auth::Register($username, $email, $salt, $verifier)){
-      echo "<div class='alert alert-success' role='alert'> Congratulations! Account <b>" . htmlspecialchars($username) . "</b> was created. </div>";
+    // Temucraft: the account is made once an admin approves it in Discord (#accounts-review)
+    if (Auth::RequestAccount($username, $salt, $verifier, $_SERVER['REMOTE_ADDR'] ?? '')){
+      echo "<div class='alert alert-success' role='alert'> Request for <b>" . htmlspecialchars($username) . "</b> sent. You can log in once it is approved. </div>";
       return;
     }
 }
