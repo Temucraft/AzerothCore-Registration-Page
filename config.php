@@ -3,8 +3,8 @@
 <?php
 // Database Constants
 $host = "127.0.0.1"; // Database Host
-$user = getenv("REG_DB_USER"); // Database Username, from /var/www/register.env
-$pass = getenv("REG_DB_PASS"); // Database Password, from /var/www/register.env
+$user = getenv("REG_DB_USER"); // Database Username, from the site's env file (register.env)
+$pass = getenv("REG_DB_PASS"); // Database Password, from the site's env file (register.env)
 $db = "acore_auth"; // Database Name
 
 // Username and Password min/max length constants, default values are client limit.
@@ -13,7 +13,7 @@ define('USERNAME_MAX_LENGTH', 17);
 define('PASSWORD_MIN_LENGTH', 1);
 define('PASSWORD_MAX_LENGTH', 16);
 
-// Account creation on/off, REG_ENABLED in /var/www/register.env (default on)
+// Account creation on/off, REG_ENABLED in register.env (default on)
 define('REGISTRATION_ENABLED', getenv("REG_ENABLED") !== "0");
 
 // true = enable e-mail usage | false = disable e-mail usage.
